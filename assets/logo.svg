@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Solana Move Explainer Agent logo">
+  <rect width="64" height="64" rx="14" fill="#0b1116"/>
+  <path d="M10 44 L24 30 L33 37 L50 16" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 15 H51 V25" fill="none" stroke="#f5b84c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="30" r="4" fill="#e8f1f2"/>
+  <path d="M12 54 H52" stroke="#22303c" stroke-width="4" stroke-linecap="round"/>
+</svg>

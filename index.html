@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Move Explainer Agent — why did it move?</title>
+<meta name="description" content="A research agent that explains why a Solana token moved, grounded in traceable CoinGecko market and onchain data.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/logo.svg" alt="" width="40" height="40">
+    <div>
+      <h1>Solana Move Explainer <span>Agent</span></h1>
+      <p data-i18n="tagline">Why did it move? Every number traceable to CoinGecko.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="modeBadge" class="badge">…</span>
+    <button id="langToggle" class="ghost" type="button">EN / ID</button>
+  </div>
+</header>
+
+<ol class="steps" aria-label="Agent workflow">
+  <li id="step-observe"><b>1 · Observe</b><span data-i18n="stepObserve">fetch markets, detail, pools, chart</span></li>
+  <li id="step-attribute"><b>2 · Attribute</b><span data-i18n="stepAttribute">rank driver hypotheses</span></li>
+  <li id="step-verify"><b>3 · Verify</b><span data-i18n="stepVerify">evidence + missing data</span></li>
+  <li id="step-watch"><b>4 · Watch</b><span data-i18n="stepWatch">local rules, alerts, decision log</span></li>
+</ol>
+
+<main class="grid">
+  <section class="card" aria-labelledby="inputTitle">
+    <h2 id="inputTitle" data-i18n="inputTitle">Ask the agent</h2>
+    <label class="field">
+      <span data-i18n="inputLabel">Token name, symbol, CoinGecko id, or Solana mint address</span>
+      <input id="query" type="text" placeholder="e.g. jupiter, BONK, or a mint address…" autocomplete="off" spellcheck="false">
+    </label>
+    <div id="searchResults" class="results" role="listbox" aria-label="Search results"></div>
+    <div class="row">
+      <button id="explainBtn" class="primary" type="button" data-i18n="explain">Explain the move</button>
+      <button id="sampleBtn" class="ghost" type="button" data-i18n="sample">Offline sample</button>
+    </div>
+    <div class="presets" aria-label="Presets">
+      <button type="button" data-preset="solana">SOL</button>
+      <button type="button" data-preset="jupiter-exchange-solana">JUP</button>
+      <button type="button" data-preset="bonk">BONK</button>
+      <button type="button" data-preset="dogwifhat">WIF</button>
+      <button type="button" data-preset="pyth-network">PYTH</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <p class="fineprint" data-i18n="fineprint">Read-only research. No wallet, no trading, no keys in the browser. Not financial advice.</p>
+
+    <h3 data-i18n="watchTitle">Watch rules (this browser only)</h3>
+    <div id="alerts" class="alerts"></div>
+    <ul id="ruleList" class="rules"></ul>
+    <div class="row">
+      <button id="addSuggestedBtn" class="ghost" type="button" disabled data-i18n="addSuggested">Add suggested rules</button>
+      <button id="clearRulesBtn" class="ghost" type="button" data-i18n="clearRules">Clear rules</button>
+    </div>
+  </section>
+
+  <section class="card memo" aria-labelledby="memoTitle">
+    <div class="memo-head">
+      <h2 id="memoTitle" data-i18n="memoTitle">Move memo</h2>
+      <span id="sampleFlag" class="badge warn" hidden>SAMPLE DATA — not live</span>
+    </div>
+    <p id="headline" class="headline" data-i18n="headlineEmpty">Pick a token and the agent will observe, attribute, verify, and set up watching.</p>
+    <canvas id="spark" width="640" height="140" aria-label="7 day price chart"></canvas>
+    <div id="kpis" class="kpis"></div>
+    <h3 data-i18n="hypotheses">Driver hypotheses</h3>
+    <div id="hypotheses"><p class="muted" data-i18n="noMemo">No memo yet.</p></div>
+    <div class="row">
+      <button id="copyMemoBtn" class="ghost" type="button" disabled data-i18n="copyMemo">Copy memo (Markdown)</button>
+      <button id="downloadMemoBtn" class="ghost" type="button" disabled data-i18n="downloadMemo">Download memo .md</button>
+    </div>
+  </section>
+
+  <aside class="card" aria-labelledby="evidenceTitle">
+    <h2 id="evidenceTitle" data-i18n="evidenceTitle">Verify: evidence &amp; confidence</h2>
+    <div id="confidence" class="confidence"><p class="muted" data-i18n="confidenceEmpty">Confidence is scored from data completeness, never from vibes.</p></div>
+    <div class="tablewrap"><table id="evidenceTable">
+      <thead><tr><th data-i18n="thMetric">Metric</th><th data-i18n="thValue">Value</th><th data-i18n="thSource">Source</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h3 data-i18n="missingTitle">Missing data (honest list)</h3>
+    <ul id="missingList" class="missing"><li class="muted">—</li></ul>
+    <h3 data-i18n="linksTitle">Evidence links</h3>
+    <ul id="linkList" class="links"><li class="muted">—</li></ul>
+
+    <h3 data-i18n="logTitle">Decision log</h3>
+    <div class="row">
+      <select id="decisionSel" aria-label="Decision">
+        <option value="watch">watch</option>
+        <option value="research-more">research more</option>
+        <option value="ignore">ignore</option>
+        <option value="alert-me">alert me</option>
+      </select>
+      <input id="decisionNote" type="text" placeholder="note (optional)">
+    </div>
+    <div class="row">
+      <button id="addLogBtn" class="primary" type="button" disabled data-i18n="addLog">Log decision</button>
+      <button id="exportMdBtn" class="ghost" type="button" data-i18n="exportMd">Export .md</button>
+      <button id="exportJsonBtn" class="ghost" type="button" data-i18n="exportJson">Export .json</button>
+    </div>
+    <ul id="logList" class="log"></ul>
+  </aside>
+</main>
+
+<footer>
+  <span data-i18n="footer">Built for the Superteam × CoinGecko Long Tail hackathon (AI Agents track). Data: CoinGecko API — markets, coin detail, market chart, and Solana onchain pools.</span>
+</footer>
+
+<script src="config.js" onerror="void 0"></script>
+<script src="agent.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
