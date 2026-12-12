@@ -13,8 +13,8 @@ Built for the **Superteam × CoinGecko Long Tail hackathon — AI Agents track**
 Radar* (a static risk score) and *Solana Liquidity Atlas* (a liquidity map):
 this one is an **agent workflow** — Observe → Attribute → Verify → Watch.
 
-**English is the default UI language**, with an EN / ID toggle for Indonesian
-users. The generated memo is in English so it can be shared with global teams.
+The interface, generated memo, documentation, and demo assets are in
+professional English for a global audience.
 
 > Research memo from public market data. **Not financial advice**, not a
 > contract security audit, not a buy/sell signal. No wallet is connected and
@@ -118,7 +118,7 @@ In proxied environments: `NODE_USE_ENV_PROXY=1 npm run smoke:live`.
 ## Structure
 
 ```
-index.html          agent console UI (EN default, EN/ID toggle)
+index.html          agent console UI (English)
 styles.css          dark console theme, responsive 3-column → stacked
 app.js              Observe orchestration, rendering, watch rules, log, sample
 agent.js            pure reasoning core (browser + Node): memo, hypotheses,

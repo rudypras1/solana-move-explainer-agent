@@ -26,36 +26,15 @@
       linksTitle: 'Evidence links', logTitle: 'Decision log', addLog: 'Log decision', exportMd: 'Export .md', exportJson: 'Export .json',
       footer: 'Built for the Superteam × CoinGecko Long Tail hackathon (AI Agents track). Data: CoinGecko API — markets, coin detail, market chart, and Solana onchain pools.',
     },
-    id: {
-      tagline: 'Kenapa harganya bergerak? Setiap angka bisa dilacak ke CoinGecko.',
-      stepObserve: 'ambil markets, detail, pools, chart', stepAttribute: 'urutkan hipotesis pendorong',
-      stepVerify: 'bukti + data yang hilang', stepWatch: 'aturan lokal, alert, log keputusan',
-      inputTitle: 'Tanya agennya', inputLabel: 'Nama token, simbol, id CoinGecko, atau alamat mint Solana',
-      explain: 'Jelaskan pergerakannya', sample: 'Contoh offline',
-      fineprint: 'Riset read-only. Tanpa wallet, tanpa trading, tanpa key di browser. Bukan saran keuangan.',
-      watchTitle: 'Aturan pantau (browser ini saja)', addSuggested: 'Tambah aturan saran', clearRules: 'Hapus aturan',
-      memoTitle: 'Memo pergerakan', headlineEmpty: 'Pilih token, lalu agen akan mengamati, mengatribusi, memverifikasi, dan menyiapkan pemantauan.',
-      hypotheses: 'Hipotesis pendorong', noMemo: 'Belum ada memo.', copyMemo: 'Salin memo (Markdown)', downloadMemo: 'Unduh memo .md',
-      evidenceTitle: 'Verifikasi: bukti & keyakinan', confidenceEmpty: 'Keyakinan dinilai dari kelengkapan data, bukan dari perasaan.',
-      thMetric: 'Metrik', thValue: 'Nilai', thSource: 'Sumber', missingTitle: 'Data hilang (daftar jujur)',
-      linksTitle: 'Tautan bukti', logTitle: 'Log keputusan', addLog: 'Catat keputusan', exportMd: 'Ekspor .md', exportJson: 'Ekspor .json',
-      footer: 'Dibuat untuk hackathon Superteam × CoinGecko Long Tail (track AI Agents). Data: CoinGecko API — markets, detail koin, market chart, dan pool onchain Solana.',
-    },
   };
-  let lang = localStorage.getItem('moveAgent.lang') || 'en';
+  const lang = 'en';
   function applyLang() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (I18N[lang][key]) el.textContent = I18N[lang][key];
     });
-    $('langToggle').textContent = lang === 'en' ? 'EN / ID' : 'ID / EN';
   }
-  $('langToggle').addEventListener('click', () => {
-    lang = lang === 'en' ? 'id' : 'en';
-    localStorage.setItem('moveAgent.lang', lang);
-    applyLang();
-  });
 
   let currentMemo = null;
   let rules = JSON.parse(localStorage.getItem('moveAgent.rules') || '[]');
